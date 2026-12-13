@@ -1,13 +1,13 @@
 <?php
 
-require_once "includes/config.php"
-require_once "includes/session.php"
+require_once "includes/config.php";
+require_once "includes/session.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
 
-    $email = trim($_POST['Email'])
-    $password = trim($_POST['Password'])
-    $confirm_password = trim($_POST['confirm_password'])
+    $email = trim($_POST['Email']);
+    $password = trim($_POST['Password']);
+    $confirm_password = trim($_POST['confirm_password']);
     $password_hash = password_hash($password, PASSWORD_BCRYPT);
 
     if($query -= $db->prepare("SELECT * FROM Keyline.Login WHERE Email = ?")) {
