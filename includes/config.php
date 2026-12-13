@@ -14,7 +14,7 @@ try {
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $count = $db->query("SELECT COUNT(*) FROM [Keyline].[Login]")->fetchColumn();
-    echo "Connected. Keyline.Login has " . $count . " rows.";
+    //echo "Connected. Keyline.Login has " . $count . " rows.";   //Checks if the connection is successful
 } catch (PDOException $e) {
     echo "Connection failed: " . $e->getMessage();
 }

@@ -9,3 +9,17 @@ What needs to be installed to run the code:
 - XAMPP
 - Microsoft Drivers for PHP for SQL Server
 - ODBC Driver 18 for SQL Server
+
+After installing XMAPP, Place this folder into the following path: C:\xampp\htdocs
+
+Step by step guide:
+
+1. Install everything listed above
+2. From the Microsoft Drivers for PHP for SQL Server, extract all the files and search for a file named "php_pdo_sqlsrv_84_nts_x64.dll"
+3. Open C:\xampp\php\php.ini, find the lines starting with extension= 
+4. At the bottom / last "extension=", add the following line: extension=php_pdo_sqlsrv_85_ts_x64.dll
+5. Use this line in powershell to check it has loaded: C:\xampp\php\php.exe -m | findstr sqlsrv
+6. Run Apache and MySQL on XAMPP
+7. Use the link below to display the code on the browser
+
+link when everything is working: http://localhost/Team-20_Keyline/register.php
