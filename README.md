@@ -7,3 +7,5 @@ What needs to be installed to run the code:
 - Docker
 - mssql extension for vs code
 - XAMPP
+- Microsoft Drivers for PHP for SQL Server
+- ODBC Driver 18 for SQL Server

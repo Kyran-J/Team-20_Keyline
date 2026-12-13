@@ -1,21 +1,22 @@
 <?php
 
-$server = "localhost,2025";
-$database = "Keyline_Database";
+$server = "127.0.0.1,2025";
+$database = "master";
 $username = "SA";
 $password = "Large_Scope";
 
-$db = new PDO(
-    "sqlsrv:Server=$server;Database=$database",
-    $username,
-    $password
-);
+try {
+    $db = new PDO(
+        "sqlsrv:Server=$server;Database=$database;TrustServerCertificate=yes",
+        $username,
+        $password
+    );
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-
-// Check database connection
-if($db === false){
-    die("Error: connection error. " . mysqli_connect_error());
+    $count = $db->query("SELECT COUNT(*) FROM [Keyline].[Login]")->fetchColumn();
+    echo "Connected. Keyline.Login has " . $count . " rows.";
+} catch (PDOException $e) {
+    echo "Connection failed: " . $e->getMessage();
 }
-echo "Connected successfully";
 
 ?>
