@@ -1,12 +1,16 @@
 <?php
 
-define('DBSERVER', 'Keyline_Database'); //Database Server
-define('DBUSERNAME', 'SA'); // Database username
-define('DBPASSWORD', 'Large_Scope'); // Database password
-define('DBNAME', 'master'); // Database name
+$server = "localhost,2025";
+$database = "Keyline_Database";
+$username = "SA";
+$password = "Large_Scope";
 
-// Connect to MYSQL database
-$db = mysqli_connect(DBSERVER, DBUSERNAME, DBPASSWORD, DBNAME);
+$db = new PDO(
+    "sqlsrv:Server=$server;Database=$database",
+    $username,
+    $password
+);
+
 
 // Check database connection
 if($db === false){
