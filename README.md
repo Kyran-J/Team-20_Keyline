@@ -23,3 +23,9 @@ Step by step guide:
 7. Use the link below to display the code on the browser
 
 link when everything is working: http://localhost/Team-20_Keyline/register.php
+
+
+
+Main reference for files register.php, login.php, config.php and session.php:
+
+https://dzone.com/articles/create-a-login-system-using-php
