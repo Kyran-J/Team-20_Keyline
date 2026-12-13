@@ -1,3 +1,45 @@
+<?php
+
+require_once "includes/config.php";
+require_once "includes/session.php";
+
+$error = '';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
+
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if (empty($email)) {
+        $error .= '<p class="text-danger">Please enter email.</p>';
+    }
+    if ($password === '') {
+        $error .= '<p class="text-danger">Please enter your password.</p>';
+    }
+
+    if (empty($error)) {
+        try {
+            $query = $db->prepare("SELECT [Email], [Password] FROM [Keyline].[Login] WHERE [Email] = ?");
+            $query->execute([$email]);
+            $row = $query->fetch(PDO::FETCH_ASSOC);
+
+            if ($row && password_verify($password, $row['Password'])) {
+                session_regenerate_id(true);
+                $_SESSION["userid"] = $row['Email'];
+
+                header("location: welcome.php");
+                exit;
+            }
+
+            $error = '<p class="text-danger">Incorrect email or password.</p>';
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $error = '<p class="text-danger">Something went wrong!</p>';
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
