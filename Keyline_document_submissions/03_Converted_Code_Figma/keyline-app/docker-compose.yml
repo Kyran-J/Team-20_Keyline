@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------
+# docker-compose.yml
+# Runs all of Keyline with one command:
+#
+#     docker compose up --build
+#
+# Then open:
+#     http://localhost:8080   Keyline
+#     http://localhost:8081   phpMyAdmin (look inside the database)
+#
+# Three "services" (containers) start together:
+#   web         PHP + Apache, serving the public/ folder
+#   db          MySQL 8.4, which runs the files in database/ the FIRST time
+#   phpmyadmin  a web page for browsing the database
+#
+# Passwords below are for your own computer only. To change them,
+# copy .env.example to .env and edit it.
+# ---------------------------------------------------------------------
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: keyline
+      DB_USER: ${DB_USER:-keyline_app}
+      DB_PASS: ${DB_PASSWORD:-keyline_dev_password}
+      APP_DEBUG: ${APP_DEBUG:-true}
+    volumes:
+      # Your files are shared with the container, so you can edit code
+      # on your computer and just refresh the browser.
+      - ./:/var/www/keyline
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: keyline
+      MYSQL_USER: ${DB_USER:-keyline_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-keyline_dev_password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-keyline_root_dev_password}
+    volumes:
+      # Every .sql file in database/ runs once, in name order, the first
+      # time the database starts. To run them again: docker compose down -v
+      - ./database:/docker-entrypoint-initdb.d:ro
+      # The data itself lives in a named volume so it survives restarts.
+      - keyline_data:/var/lib/mysql
+    healthcheck:
+      # The web container waits until MySQL answers on its network port.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  keyline_data:
