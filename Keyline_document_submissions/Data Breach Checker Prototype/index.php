@@ -3,7 +3,7 @@
 
 // Keyline - XposedOrNot Proof of Concept
 
-$email = "connorcgauld@outlook.com";
+$email = "TESTEMAIL";
 
 $url = "https://api.xposedornot.com/v1/breach-analytics?email="
     . urlencode($email);
